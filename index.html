@@ -1,16 +1,214 @@
 <!doctype html>
 <html lang="id">
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panjoel Garage | Servis rapi, booking cukup satu chat</title>
+  <meta name="description" content="Bengkel Panjoel Garage: mekanik berpengalaman, harga dijelaskan di awal, tanpa biaya tersembunyi. Booking servis cukup satu chat WhatsApp.">
+  <meta name="theme-color" content="#111214">
 
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <title>Bengkel Panjoel</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Panjoel Garage | Servis rapi, booking cukup satu chat">
+  <meta property="og:description" content="Mekanik berpengalaman, harga dijelaskan di awal, tanpa biaya tersembunyi.">
+  <!-- TODO: tambahkan <meta property="og:image" content="URL-foto"> setelah ada foto bengkel -->
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- TODO(owner): samakan alamat dan jam buka di bawah ini dengan info resmi dari owner -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "Panjoel Garage",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Dusun II, Rempoah, Kec. Baturaden",
+      "addressLocality": "Kabupaten Banyumas",
+      "addressRegion": "Jawa Tengah",
+      "postalCode": "53126",
+      "addressCountry": "ID"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "08:00",
+        "closes": "17:00"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
-  <h1 class="text-3xl font-bold">Bengkel Panjoel</h1>
-  
+  <header class="site-header">
+    <div class="wrap wrap-wide header-inner">
+      <a class="brand" href="#top" aria-label="Panjoel Garage, ke atas halaman">PANJOEL GARAGE</a>
+
+      <nav class="nav-desktop" aria-label="Navigasi utama">
+        <a href="#layanan">Layanan</a>
+        <a href="#cara-kerja">Cara kerja</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    </div>
+
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Navigasi utama" hidden>
+      <a href="#layanan">Layanan</a>
+      <a href="#cara-kerja">Cara kerja</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap wrap-wide hero-grid">
+
+        <div class="hero-copy">
+          <h1>Servis motor rapi, booking cukup satu chat.</h1>
+          <p class="lead">Mekanik berpengalaman, harga dijelaskan di awal, tanpa biaya tersembunyi.</p>
+          <div class="actions">
+            <a class="btn btn-dark" href="#booking-form" data-wa>Booking via WhatsApp</a>
+            <a class="btn btn-outline" href="#layanan">Lihat layanan</a>
+          </div>
+          <!-- TODO(owner): konfirmasi jam buka -->
+          <p class="hours">Buka Senin sampai Sabtu, 08.00 sampai 17.00 WIB</p>
+        </div>
+
+        <form id="booking-form" class="card" novalidate>
+          <h2>Booking servis</h2>
+          <p class="card-sub">Isi singkat, pesan WhatsApp tersusun otomatis.</p>
+
+          <div class="field">
+            <label for="f-nama">Nama</label>
+            <input id="f-nama" name="nama" type="text" autocomplete="name" placeholder="Contoh: Budi" aria-describedby="err-nama" required>
+            <p class="field-error" id="err-nama" data-error-for="nama" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-kendaraan">Kendaraan dan tahun</label>
+            <input id="f-kendaraan" name="kendaraan" type="text" autocomplete="off" placeholder="Contoh: Vario 125 2018" aria-describedby="err-kendaraan" required>
+            <p class="field-error" id="err-kendaraan" data-error-for="kendaraan" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-layanan">Layanan</label>
+            <select id="f-layanan" name="layanan" aria-describedby="err-layanan" required>
+              <option value="" selected disabled>Pilih layanan</option>
+              <!-- Opsi diisi otomatis oleh main.js dari daftar layanan di bawah -->
+            </select>
+            <p class="field-error" id="err-layanan" data-error-for="layanan" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-tanggal">Tanggal datang</label>
+            <input id="f-tanggal" name="tanggal" type="date">
+          </div>
+
+          <button class="btn btn-dark btn-block" type="submit">Kirim lewat WhatsApp</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+      </div>
+    </section>
+
+    <!-- STRIP KEPERCAYAAN -->
+    <section class="trust" aria-label="Keunggulan Panjoel Garage">
+      <div class="wrap">
+        <ul>
+          <li>Mekanik bersertifikat</li>
+          <li>Garansi pekerjaan 30 hari</li>
+          <li>Suku cadang asli atau setara</li>
+          <li>Estimasi sebelum dikerjakan</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- LAYANAN -->
+    <section id="layanan" class="section">
+      <div class="wrap">
+        <h2>Layanan dan estimasi harga</h2>
+        <p class="sub">Harga adalah perkiraan awal, pastinya dikonfirmasi setelah kendaraan dicek.</p>
+
+        <!-- TODO(owner): ganti daftar layanan dan harga sesuai info owner.
+             Cukup ubah isi <li> di bawah; pilihan di form ikut berubah otomatis. -->
+        <ul class="services">
+          <li class="service" data-service="Ganti oli dan filter">
+            <h3>Ganti oli dan filter</h3>
+            <p class="service-desc">Oli dan filter diganti, level cairan dicek.</p>
+            <p class="price">mulai Rp150.000</p>
+            <button class="btn btn-outline btn-small" type="button" data-book aria-label="Booking Ganti oli dan filter">Booking</button>
+          </li>
+          <li class="service" data-service="Servis rem">
+            <h3>Servis rem</h3>
+            <p class="service-desc">Cek kampas dan cakram, bersihkan dan stel.</p>
+            <p class="price">mulai Rp250.000</p>
+            <button class="btn btn-outline btn-small" type="button" data-book aria-label="Booking Servis rem">Booking</button>
+          </li>
+          <li class="service" data-service="Tune up">
+            <h3>Tune up</h3>
+            <p class="service-desc">Busi, filter udara, dan setelan mesin.</p>
+            <p class="price">mulai Rp350.000</p>
+            <button class="btn btn-outline btn-small" type="button" data-book aria-label="Booking Tune up">Booking</button>
+          </li>
+          <li class="service" data-service="Servis AC">
+            <h3>Servis AC</h3>
+            <p class="service-desc">Cek kebocoran, bersihkan, isi freon.</p>
+            <p class="price">mulai Rp300.000</p>
+            <button class="btn btn-outline btn-small" type="button" data-book aria-label="Booking Servis AC">Booking</button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CARA KERJA -->
+    <section id="cara-kerja" class="section section-steps">
+      <div class="wrap">
+        <h2>Cara kerjanya</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-label">Langkah 1</span>
+            <p class="step-title">Kirim booking lewat WhatsApp.</p>
+            <p class="step-desc">Kami balas dan konfirmasi jadwal.</p>
+          </li>
+          <li>
+            <span class="step-label">Langkah 2</span>
+            <p class="step-title">Datang di jam yang disepakati.</p>
+            <p class="step-desc">Biaya pasti dikabari sebelum mulai.</p>
+          </li>
+          <li>
+            <span class="step-label">Langkah 3</span>
+            <p class="step-title">Mobil selesai, kami kabari.</p>
+            <p class="step-desc">Kamu ambil dan dapat garansi.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- KONTAK / CTA -->
+  <footer id="kontak" class="cta-band">
+    <div class="wrap cta-grid">
+      <h2 class="cta-title">Siap servis? Kirim satu chat.</h2>
+      <!-- TODO: ganti kotak abu-abu ini dengan foto bengkel atau peta -->
+      <div class="cta-media" aria-hidden="true"></div>
+      <a class="btn btn-light cta-btn" href="#booking-form" data-wa>Chat WhatsApp</a>
+      <!-- TODO(owner): konfirmasi alamat -->
+      <address class="cta-address">Dusun II, Rempoah, Kec. Baturaden, Kabupaten Banyumas, Jawa Tengah 53126</address>
+    </div>
+  </footer>
+
+  <!-- Tombol WhatsApp mengambang (hanya tampil di HP) -->
+  <a class="fab" href="#booking-form" data-wa>Chat WhatsApp</a>
+
+  <script src="main.js" defer></script>
 </body>
 </html>

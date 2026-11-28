@@ -1,0 +1,452 @@
+/* ==========================================================
+   Panjoel Garage - landing page
+   Mobile-first. Ubah warna/ukuran utama lewat variabel di :root.
+   ========================================================== */
+
+:root {
+  --bg: #fafaf8;
+  --ink: #111214;
+  --muted: #5e5e5b;
+  --line: #e4e3de;
+  --card: #ffffff;
+  --accent: #8a6a2f;
+  --green: #16994a;
+  --error: #b42318;
+  --radius: 14px;
+  --header-h: 72px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] { display: none !important; }
+
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+address { font-style: normal; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Layout ---------- */
+.wrap {
+  width: min(100% - 48px, 1080px);
+  margin-inline: auto;
+}
+.wrap-wide { width: min(100% - 48px, 1240px); }
+
+/* ---------- Tombol ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: 500 0.9375rem/1 Inter, system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn-dark { background: var(--ink); color: #fff; }
+.btn-dark:hover { background: #26282c; }
+.btn-outline { background: #fff; border-color: var(--line); color: var(--ink); }
+.btn-outline:hover { border-color: #c9c8c2; }
+.btn-light { background: #fff; color: var(--ink); }
+.btn-small { min-height: 40px; padding: 0 20px; font-size: 0.875rem; }
+.btn-block { width: 100%; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: relative;
+  z-index: 20;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-h);
+}
+.brand {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+}
+.nav-desktop {
+  display: none;
+  gap: 32px;
+}
+.nav-desktop a {
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.nav-desktop a:hover { color: var(--ink); }
+
+.menu-toggle {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 0.875rem Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(17, 18, 20, 0.08);
+}
+.mobile-menu a {
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+.mobile-menu a:hover { background: var(--bg); }
+
+/* ---------- Hero ---------- */
+.hero { padding: 24px 0 56px; }
+.hero-grid {
+  display: grid;
+  gap: 40px;
+  align-items: start;
+}
+.hero h1 {
+  max-width: 11em;
+  font-size: clamp(2rem, 8.4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.lead {
+  max-width: 30em;
+  margin: 20px 0 28px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.hours {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* ---------- Form booking ---------- */
+.card {
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  scroll-margin-top: 16px;
+}
+.card h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.card-sub {
+  margin: 4px 0 20px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.field input,
+.field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  /* 16px mencegah iOS melakukan zoom otomatis saat input difokus */
+  font: 400 1rem Inter, system-ui, sans-serif;
+}
+.field input::placeholder { color: #9a9993; }
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(17, 18, 20, 0.08);
+}
+.field [aria-invalid="true"] { border-color: var(--error); }
+
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5 6 6.5l5-5' fill='none' stroke='%235e5e5b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+.field select:required:invalid { color: #9a9993; }
+.field select option { color: var(--ink); }
+.field input[type="date"] { min-width: 0; }
+
+.field-error {
+  min-height: 0;
+  margin-top: 4px;
+  color: var(--error);
+  font-size: 0.8125rem;
+}
+.field-error:empty { display: none; }
+
+.card .btn-block { margin-top: 6px; }
+.form-status {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+.form-status:empty { display: none; }
+.form-status a { color: var(--ink); font-weight: 500; }
+
+/* ---------- Strip kepercayaan ---------- */
+.trust {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.trust ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 16px;
+  padding: 16px 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* ---------- Section umum ---------- */
+.section { padding: 56px 0; scroll-margin-top: 16px; }
+.section h2 {
+  font-size: clamp(1.625rem, 6vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.sub {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Layanan ---------- */
+.services {
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.service {
+  display: grid;
+  gap: 6px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.service h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.service-desc {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.price {
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.service .btn { justify-self: start; margin-top: 6px; }
+
+/* ---------- Cara kerja ---------- */
+.section-steps { padding-top: 24px; }
+.steps {
+  display: grid;
+  gap: 0;
+  margin-top: 28px;
+}
+.steps li {
+  padding: 16px 0 18px;
+  border-top: 1px solid var(--line);
+}
+.step-label {
+  color: var(--accent);
+  font-size: 0.8125rem;
+}
+.step-title {
+  margin-top: 6px;
+  font-weight: 500;
+}
+.step-desc {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- CTA / Kontak ---------- */
+.cta-band {
+  padding: 48px 0 104px; /* ruang ekstra bawah agar tidak tertutup tombol mengambang */
+  background: var(--ink);
+  color: #fff;
+  scroll-margin-top: 0;
+}
+.cta-grid {
+  display: grid;
+  gap: 24px;
+}
+.cta-title {
+  font-size: clamp(1.75rem, 7vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.cta-media { display: none; }
+.cta-address {
+  color: #a9a9a5;
+  font-size: 0.8125rem;
+}
+
+/* ---------- Tombol WhatsApp mengambang ---------- */
+.fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  background: var(--green);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(22, 153, 74, 0.35);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* ==========================================================
+   Tablet ke atas
+   ========================================================== */
+@media (min-width: 768px) {
+  .wrap,
+  .wrap-wide { width: min(100% - 80px, 1080px); }
+  .wrap-wide { width: min(100% - 80px, 1240px); }
+
+  .nav-desktop { display: flex; }
+  .menu-toggle,
+  .mobile-menu { display: none !important; }
+  .fab { display: none; }
+
+  .hero { padding: 48px 0 88px; }
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 64px;
+  }
+  .hero h1 { font-size: clamp(2.75rem, 4.6vw, 4rem); }
+  .lead { margin: 24px 0 32px; font-size: 1.0625rem; }
+  .actions { flex-direction: row; }
+  .hours { margin-top: 28px; }
+
+  .trust ul {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    padding: 20px 0;
+  }
+
+  .section { padding: 80px 0; }
+  .section-steps { padding-top: 32px; }
+
+  .service {
+    grid-template-columns: 1.1fr 1.9fr 0.9fr auto;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 0;
+  }
+  .service .btn { justify-self: end; margin-top: 0; }
+
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 40px;
+  }
+  .steps li { padding: 20px 0 0; }
+
+  .cta-band { padding: 56px 0 40px; }
+  .cta-grid {
+    grid-template-columns: 1fr 220px;
+    grid-template-areas:
+      "title media"
+      "btn   media"
+      "addr  addr";
+    grid-template-rows: auto 1fr auto;
+    gap: 24px 48px;
+    align-items: start;
+  }
+  .cta-title { grid-area: title; }
+  .cta-btn { grid-area: btn; justify-self: start; align-self: start; }
+  .cta-media {
+    grid-area: media;
+    display: block;
+    aspect-ratio: 1 / 1;
+    background: #d9d9d9;
+  }
+  .cta-address {
+    grid-area: addr;
+    text-align: right;
+  }
+}
+
+/* Mobile: tombol di hero dan CTA selebar layar */
+@media (max-width: 767px) {
+  .actions .btn,
+  .cta-btn { width: 100%; }
+}
